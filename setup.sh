@@ -288,6 +288,20 @@ case "$OS" in
             success "Ghostty already installed"
         fi
         ;;
+    arch)
+        # Ghostty on Arch: check if already installed, otherwise prompt manual install
+        if has_cmd ghostty; then
+            success "Ghostty already installed"
+        else
+            warn "Ghostty is not installed."
+            echo -e "  Options to install Ghostty on Arch/CachyOS:"
+            echo -e "    • AUR (yay/paru): ${BOLD}yay -S ghostty-git${NC} or ${BOLD}paru -S ghostty-git${NC}"
+            echo -e "    • Official site:  ${BOLD}https://ghostty.org${NC}"
+            echo -e "    • Or use any other terminal (kitty, alacritty, foot, etc.)"
+            echo ""
+            info "Skipping Ghostty installation — install it manually if desired."
+        fi
+        ;;
     debian)
         # Ghostty on Linux: check if already installed, otherwise try snap/flatpak or skip
         if has_cmd ghostty; then
