@@ -113,6 +113,14 @@ case "$OS" in
         ;;
 esac
 
+# ─── Fish shell smart detection for Arch/CachyOS ──────────────────────
+if [[ "$OS" == "arch" && "$SHELL" == *"fish"* ]]; then
+    echo ""
+    echo -e "${BLUE}检测到系统默认使用 Fish shell${NC}"
+    echo -e "  ${BOLD}建议继续使用 Fish 以保持一致性${NC}"
+    echo ""
+fi
+
 # ─── Shell Choice ────────────────────────────────────────────────────
 if [[ -z "$SHELL_CHOICE" ]]; then
     echo ""
