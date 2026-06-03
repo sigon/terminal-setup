@@ -21,13 +21,12 @@
 ## 支持平台
 
 | 平台 | 状态 | 包管理器 |
-|------|------|---------|
-| 🍎 **macOS** | ✅ 主力平台 — 长期使用验证 | Homebrew |
-| 🐧 **Debian / Ubuntu** | 🧪 实验性 — 可用但未经长期测试 | apt + 内置二进制 |
-| 🪟 **Windows (WSL)** | 🧪 实验性 — 可用但未经长期测试 | apt（WSL 内部） |
-
-> **注意：** 本脚本主要在 macOS 上开发和测试。Linux（Debian/Ubuntu）和 WSL 支持已添加且可用，但尚未经过长期使用测试。欢迎提 Issue 和 PR！
-| 🪟 **Windows (原生)** | ⛔ 不支持 | 请先安装 WSL |
+|----------|--------|----------------|
+| 🍎 **macOS** | ✅ 主要支持 — 经过充分测试 | Homebrew |
+| 🐧 **Arch / CachyOS** | ✅ 支持 | pacman |
+| 🐧 **Debian / Ubuntu** | 🧪 实验性 — 可用但未充分测试 | apt + 捆绑二进制 |
+| 🪟 **Windows (WSL)** | 🧪 实验性 — 可用但未充分测试 | apt (WSL 内) |
+| 🪟 **Windows (原生)** | ⛔ 不支持 | 请使用 WSL |
 
 ## 快速开始
 
@@ -42,6 +41,13 @@ cd terminal-setup && ./setup.sh
 
 ```bash
 git clone https://github.com/lewislulu/terminal-setup.git
+cd terminal-setup && ./setup.sh
+```
+
+### Arch / CachyOS
+
+```bash
+git clone https://github.com/sigon/terminal-setup.git
 cd terminal-setup && ./setup.sh
 ```
 
@@ -70,7 +76,7 @@ cd terminal-setup && ./setup.sh
 一行命令（自动 clone）：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/lewislulu/terminal-setup/main/setup.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/sigon/terminal-setup/main/setup.sh)
 ```
 
 ## 选择你的 Shell
@@ -123,6 +129,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lewislulu/terminal-setup/mai
 ### macOS
 - 完整支持，所有工具通过 Homebrew 安装
 - Ghostty 作为原生 macOS 应用安装
+
+### Arch / CachyOS
+- 完整支持，所有工具通过 pacman 安装
+- Ghostty 需要手动安装（AUR: `yay -S ghostty-git` 或从 ghostty.org 下载）
+- CachyOS 默认使用 Fish shell — 脚本会检测并推荐使用 Fish
+- 所有 CLI 工具都在官方 Arch 仓库中可用
 
 ### Debian / Ubuntu
 - CLI 工具优先用 apt 安装，apt 没有的从 GitHub releases 下载（delta、lazygit、eza）
