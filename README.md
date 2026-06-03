@@ -23,6 +23,7 @@ One-script terminal environment setup for **macOS**, **Debian/Ubuntu**, and **Wi
 | Platform | Status | Package Manager |
 |----------|--------|----------------|
 | 🍎 **macOS** | ✅ Primary — battle-tested | Homebrew |
+| 🐧 **Arch / CachyOS** | ✅ Supported | pacman |
 | 🐧 **Debian / Ubuntu** | 🧪 Experimental — works but not extensively tested | apt + bundled binaries |
 | 🪟 **Windows (WSL)** | 🧪 Experimental — works but not extensively tested | apt (inside WSL) |
 | 🪟 **Windows (native)** | ⛔ Not supported | Use WSL instead |
@@ -42,6 +43,13 @@ cd terminal-setup && ./setup.sh
 
 ```bash
 git clone https://github.com/lewislulu/terminal-setup.git
+cd terminal-setup && ./setup.sh
+```
+
+### Arch / CachyOS
+
+```bash
+git clone https://github.com/sigon/terminal-setup.git
 cd terminal-setup && ./setup.sh
 ```
 
@@ -70,7 +78,7 @@ cd terminal-setup && ./setup.sh
 One-liner (auto-clones):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/lewislulu/terminal-setup/main/setup.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/sigon/terminal-setup/main/setup.sh)
 ```
 
 ## Choose Your Shell
@@ -123,6 +131,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lewislulu/terminal-setup/mai
 ### macOS
 - Full support, everything installs via Homebrew
 - Ghostty installs as a native macOS app
+
+### Arch / CachyOS
+- Full support, everything installs via pacman
+- Ghostty needs manual installation (AUR: `yay -S ghostty-git` or download from ghostty.org)
+- CachyOS defaults to Fish shell — the script will detect and recommend Fish
+- All CLI tools available in official Arch repos
 
 ### Debian / Ubuntu
 - CLI tools install via apt where available, GitHub releases for others (delta, lazygit, eza)
