@@ -171,6 +171,14 @@ pkg_install() {
             info "Installing $pkg..."
             run_cmd sudo apt-get install -y "$pkg"
             ;;
+        arch)
+            if pacman -Qi "$pkg" &>/dev/null 2>&1; then
+                success "$pkg already installed"
+                return 0
+            fi
+            info "Installing $pkg..."
+            run_cmd sudo pacman -S --noconfirm "$pkg"
+            ;;
     esac
     success "$pkg installed"
 }
@@ -194,6 +202,29 @@ cask_install() {
 # Check if a command exists
 has_cmd() {
     command -v "$1" &>/dev/null
+}
+
+# Detect AUR helper (yay or paru)
+detect_aur_helper() {
+    if command -v yay &>/dev/null; then echo "yay"
+    elif command -v paru &>/dev/null; then echo "paru"
+    else echo ""
+    fi
+}
+
+# Install package from AUR (if helper exists)
+aur_install() {
+    local pkg="$1"
+    local helper
+    helper="$(detect_aur_helper)"
+    if [[ -n "$helper" ]]; then
+        info "Installing $pkg via AUR ($helper)..."
+        run_cmd $helper -S --noconfirm "$pkg"
+        success "$pkg installed from AUR"
+        return 0
+    else
+        return 1
+    fi
 }
 
 # ─── Step 1: Package Manager ────────────────────────────────────────
