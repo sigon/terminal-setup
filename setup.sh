@@ -733,9 +733,38 @@ install_cli_tools_linux() {
     fi
 }
 
+install_cli_tools_arch() {
+    # All tools available in official Arch repos
+    local TOOLS=(bat eza fd ripgrep btop zoxide jq fzf zellij starship lazygit git-delta tealdeer)
+
+    for tool in "${TOOLS[@]}"; do
+        local pkg="$tool"
+        # Package name mappings for Arch
+        case "$tool" in
+            fd)         pkg="fd" ;;          # Arch uses 'fd' directly
+            git-delta)  pkg="git-delta" ;;
+            tldr)       pkg="tealdeer" ;;
+        esac
+
+        if pacman -Qi "$pkg" &>/dev/null 2>&1; then
+            success "$tool already installed"
+        else
+            info "Installing $tool..."
+            run_cmd sudo pacman -S --noconfirm "$pkg"
+            success "$tool installed"
+        fi
+    done
+
+    # Ensure ~/.local/bin is in PATH
+    if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+        export PATH="$HOME/.local/bin:$PATH"
+    fi
+}
+
 case "$OS" in
     macos)      install_cli_tools_macos ;;
     debian|wsl) install_cli_tools_linux ;;
+    arch)       install_cli_tools_arch ;;
 esac
 
 # ─── Step 6: Starship Prompt ────────────────────────────────────────
