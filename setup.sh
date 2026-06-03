@@ -524,9 +524,66 @@ install_shell_linux() {
     fi
 }
 
+install_shell_arch() {
+    if [[ "$SHELL_CHOICE" == "fish" ]]; then
+        if ! has_cmd fish; then
+            info "Installing Fish..."
+            run_cmd sudo pacman -S --noconfirm fish
+            success "Fish installed"
+        else
+            success "Fish already installed"
+        fi
+
+        FISH_PATH="$(which fish)"
+        if ! grep -qxF "$FISH_PATH" /etc/shells 2>/dev/null; then
+            info "Adding Fish to /etc/shells..."
+            echo "$FISH_PATH" | sudo tee -a /etc/shells >/dev/null
+        fi
+
+        if [[ "$SHELL" != "$FISH_PATH" ]]; then
+            info "Setting Fish as default shell..."
+            run_cmd chsh -s "$FISH_PATH"
+            success "Default shell changed to Fish"
+        else
+            success "Fish is already the default shell"
+        fi
+    else
+        # Install Zsh if not present
+        if ! has_cmd zsh; then
+            info "Installing Zsh..."
+            run_cmd sudo pacman -S --noconfirm zsh
+            success "Zsh installed"
+        else
+            success "Zsh already installed"
+        fi
+
+        # Install Zsh plugins from pacman
+        local plugins=(zsh-autosuggestions zsh-syntax-highlighting zsh-completions)
+        for plugin in "${plugins[@]}"; do
+            if pacman -Qi "$plugin" &>/dev/null 2>&1; then
+                success "$plugin already installed"
+            else
+                info "Installing $plugin..."
+                run_cmd sudo pacman -S --noconfirm "$plugin"
+                success "$plugin installed"
+            fi
+        done
+
+        ZSH_PATH="$(which zsh)"
+        if [[ "$SHELL" != "$ZSH_PATH" ]]; then
+            info "Setting Zsh as default shell..."
+            run_cmd chsh -s "$ZSH_PATH"
+            success "Default shell changed to Zsh"
+        else
+            success "Zsh is already the default shell"
+        fi
+    fi
+}
+
 case "$OS" in
     macos)  install_shell_macos ;;
     debian|wsl) install_shell_linux ;;
+    arch) install_shell_arch ;;
 esac
 
 # ─── Step 5: CLI Tools ──────────────────────────────────────────────
