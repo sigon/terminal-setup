@@ -781,6 +781,10 @@ else
             info "Installing Starship..."
             run_cmd brew install starship
             ;;
+        arch)
+            info "Installing Starship via pacman..."
+            run_cmd sudo pacman -S --noconfirm starship
+            ;;
         debian|wsl)
             info "Installing Starship..."
             if [[ -f "$SCRIPT_DIR/bin/linux-x86_64/starship" ]]; then
