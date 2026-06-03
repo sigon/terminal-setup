@@ -260,6 +260,16 @@ case "$OS" in
         pkg_install "build-essential"
         success "apt package manager ready"
         ;;
+    arch)
+        info "Ensuring pacman is ready..."
+        # pacman is always available on Arch, just ensure basic tools
+        pkg_install "curl"
+        pkg_install "git"
+        pkg_install "wget"
+        pkg_install "unzip"
+        pkg_install "base-devel"
+        success "pacman package manager ready"
+        ;;
 esac
 
 # ─── Step 2: Terminal Emulator ───────────────────────────────────────
