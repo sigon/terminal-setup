@@ -940,7 +940,7 @@ deploy_ghostty_config() {
         macos)
             ghostty_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
             ;;
-        debian)
+        arch|debian)
             ghostty_config_dir="$HOME/.config/ghostty"
             ;;
         wsl)
@@ -963,7 +963,7 @@ deploy_ghostty_config() {
         macos)
             run_cmd cp "$CONFIGS_DIR/ghostty.config" "$ghostty_config_dir/config.ghostty"
             ;;
-        debian|wsl)
+        arch|debian|wsl)
             run_cmd cp "$CONFIGS_DIR/ghostty.config" "$ghostty_config_dir/config"
             ;;
     esac
