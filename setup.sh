@@ -60,7 +60,7 @@ if $DRY_RUN; then
 fi
 
 # ─── OS Detection ───────────────────────────────────────────────────
-# Possible values: macos, debian, wsl, unsupported
+# Possible values: macos, debian, arch, wsl, unsupported
 detect_os() {
     local uname_out
     uname_out="$(uname -s)"
@@ -73,6 +73,8 @@ detect_os() {
             # Check if running inside WSL
             if grep -qiE '(microsoft|wsl)' /proc/version 2>/dev/null; then
                 echo "wsl"
+            elif [[ -f /etc/arch-release ]]; then
+                echo "arch"
             elif [[ -f /etc/debian_version ]] || grep -qi 'debian\|ubuntu' /etc/os-release 2>/dev/null; then
                 echo "debian"
             else
@@ -97,6 +99,9 @@ case "$OS" in
     debian)
         info "Detected ${BOLD}Debian/Ubuntu Linux${NC}"
         ;;
+    arch)
+        info "Detected ${BOLD}Arch Linux / CachyOS${NC}"
+        ;;
     wsl)
         info "Detected ${BOLD}Windows WSL${NC} (Debian/Ubuntu layer)"
         ;;
@@ -104,7 +109,7 @@ case "$OS" in
         error "Native Windows (MINGW/MSYS/Cygwin) is not supported.\n  Please install WSL: https://learn.microsoft.com/en-us/windows/wsl/install\n  Then run this script inside WSL."
         ;;
     *)
-        error "Unsupported OS: $(uname -s)\n  This script supports macOS, Debian/Ubuntu, and Windows WSL."
+        error "Unsupported OS: $(uname -s)\n  This script supports macOS, Debian/Ubuntu, Arch/CachyOS, and Windows WSL."
         ;;
 esac
 
