@@ -115,7 +115,11 @@ alias top='btop'
 alias lg='lazygit'
 
 # ─── pnpm ────────────────────────────────────────────────────────────
-export PNPM_HOME="$HOME/Library/pnpm"
+if [[ "$(uname -s)" == "Darwin" ]]; then
+    export PNPM_HOME="$HOME/Library/pnpm"
+else
+    export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
     *":$PNPM_HOME:"*) ;;
     *) export PATH="$PNPM_HOME:$PATH" ;;
