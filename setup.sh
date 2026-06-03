@@ -343,7 +343,7 @@ case "$OS" in
     macos)
         FONT_DIR="$HOME/Library/Fonts"
         ;;
-    debian|wsl)
+    debian|wsl|arch)
         FONT_DIR="$HOME/.local/share/fonts"
         ;;
 esac
